@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Student>
+@using Student_Management.Models
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>
+    <b>
+        Student Management System
+    </b>
+ </h1>
+
+<div class="row">
+
+    <div class="col-md-4">
+        @Html.Partial("_StudentForm", new Student())
+    </div>
+
+    <div class="col-md-8">
+        <h3>All Students</h3>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Roll No</th>
+                    <th>Marks (80)</th>
+                    <th>Percentage</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    var percentage = (s.Marks * 100.0) / 80;
+                    var isPass = percentage > 40;
+
+                    <tr>
+                        <td>@s.Name</td>
+                        <td>@s.Email</td>
+                        <td>@s.Roll_No</td>
+                        <td>@s.Marks</td>
+                        <td>@percentage.ToString("0.00")%</td>
+                        <td>
+                            <span class="label @(isPass ? "label-success" : "label-danger")">
+                                @(isPass ? "Pass" : "Fail")
+                            </span>
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", "Student", new { rollNo = s.Roll_No }, new { @class = "btn btn-primary btn-sm", style = "margin-right:6px;" })
+
+                            @using (Html.BeginForm("Delete", "Student", FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.Hidden("rollNo", s.Roll_No)
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to delete this student?');">
+                                    Delete
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

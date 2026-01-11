@@ -1,0 +1,34 @@
+﻿@model Student_Management.Models.Student
+
+@using (Html.BeginForm("Add", "Student", FormMethod.Post))
+{
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Roll_No)
+        @Html.TextBoxFor(m => m.Roll_No, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Roll_No, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Marks)
+        @Html.TextBoxFor(m => m.Marks, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Marks, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Add Student
+    </button>
+}
